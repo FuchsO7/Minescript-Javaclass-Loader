@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This mod is an addon for [Minescript](https://github.com/maxuser0/minescript/). It allows to compile and load any class from strings in scripts. This is still *very* experimental.
+This mod is an addon for [Minescript](https://github.com/maxuser0/minescript/). It allows to compile and load any class from strings of source code in scripts. This is still *very* experimental.
 
 ### Usage
 
@@ -37,6 +37,11 @@ class_ = compiler.compileAndLoadClass(name, source)
 minescript.echo(class_.newInstance().foo())
 ```
 Running this script will print "Hello World!" to the ingame chat.
+
+## Credits
+
+Substantial part of the implementation is based on code of [this Baeldung article](https://www.baeldung.com/java-string-compile-execute-code) 
+([GitHub](https://github.com/eugenp/tutorials/tree/master/core-java-modules/core-java-jvm-3/src/main/java/com/baeldung/inmemorycompilation)).
 
 ## License
 
