@@ -38,6 +38,15 @@ minescript.echo(class_.newInstance().foo())
 ```
 Running this script will print "Hello World!" to the ingame chat.
 
+### Configuration
+
+The inclusion of mods in the compiler's class paths can be toggled in Minescript's config.txt. By default, this is set to **true**.
+More information about Minescript's config is available in the [Minescript Documentation](https://minescript.net/docs#configuration).
+```
+# Add this to the config.txt to set whether mods should be included in the class path (true = enabled, false = disabled):
+include_mods_in_class_path=true
+```
+
 ## Credits
 
 Substantial part of the implementation is based on code of [this Baeldung article](https://www.baeldung.com/java-string-compile-execute-code) 
