@@ -16,7 +16,6 @@ public final class InMemoryCompilerImpl implements InMemoryCompiler {
     private final DiagnosticCollector<JavaFileObject> diagnostics;
     private final JavaCompiler compiler;
     private final InMemoryFileManager fileManager;
-    private Map<String, JavaBytecodeFile> bytecodeFiles;
 
     static {
         try {
@@ -59,21 +58,37 @@ public final class InMemoryCompilerImpl implements InMemoryCompiler {
 
     @Override
     public Map<String, byte[]> compileClass(String className, String sourceCode) {
-        bytecodeFiles = compileToBytecodeFiles(className, sourceCode);
+        compileToBytecodeFiles(List.of(new JavaSourceCodeFile(className, sourceCode)));
+        return getBytecode();
+    }
+
+    @Override
+    public Map<String, byte[]> compileClasses(Map<String, String> classes) {
+        compileToBytecodeFiles(classes.entrySet().stream().map(
+                entry -> new JavaSourceCodeFile(entry.getKey(), entry.getValue())
+        ).toList());
         return getBytecode();
     }
 
     @Override
     public Class<?> loadClass(String className) throws ClassNotFoundException {
-        if (bytecodeFiles == null)
+        if (fileManager.getCompiledClasses().isEmpty())
             throw new IllegalStateException("Compile a class before loading it!");
         ClassLoader classLoader = fileManager.getClassLoader(null);
         return classLoader.loadClass(className);
     }
 
-    private Map<String, JavaBytecodeFile> compileToBytecodeFiles(String className, String sourceCode) {
-        JavaFileObject sourceFile = new JavaSourceCodeFile(className, sourceCode);
-        JavaCompiler.CompilationTask task = compiler.getTask(null, fileManager, diagnostics, null, null, List.of(sourceFile));
+    @Override
+    public List<Class<?>> loadClasses(List<String> classNames) throws ClassNotFoundException {
+        List<Class<?>> classes = new ArrayList<>();
+        for (String className : classNames) {
+            classes.add(loadClass(className));
+        }
+        return classes;
+    }
+
+    private Map<String, JavaBytecodeFile> compileToBytecodeFiles(List<JavaSourceCodeFile> sourceFiles) {
+        JavaCompiler.CompilationTask task = compiler.getTask(null, fileManager, diagnostics, null, null, sourceFiles);
 
         if (!task.call()) {
             StringBuilder errors = new StringBuilder("Compilation failed:");
@@ -86,13 +101,12 @@ public final class InMemoryCompilerImpl implements InMemoryCompiler {
     @Override
     public Map<String, byte[]> getBytecode() {
         Map<String, byte[]> bytecode = new LinkedHashMap<>();
-        bytecodeFiles.forEach((name, bytecodeFile) -> bytecode.put(name, bytecodeFile.getBytes()));
+        fileManager.getCompiledClasses().forEach((name, bytecodeFile) -> bytecode.put(name, bytecodeFile.getBytes()));
         return bytecode;
     }
 
     @Override
     public void clearBytecode() {
-        bytecodeFiles = null;
         fileManager.getCompiledClasses().clear();
     }
 }
