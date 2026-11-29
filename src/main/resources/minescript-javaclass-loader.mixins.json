@@ -3,12 +3,13 @@
   "package": "de.minescript_javaclass_loader.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "ConfigMixin"
+    "ConfigMixin",
+    "MinescriptMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  }
 }
