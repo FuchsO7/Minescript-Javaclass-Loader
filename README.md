@@ -17,7 +17,7 @@ import minescript
 from java import JavaClass
 
 InMemoryCompiler = JavaClass("de.minescript_javaclass_loader.compiler.InMemoryCompiler")
-compiler = InMemoryCompiler()
+compiler = InMemoryCompiler.getInstance()
 
 name = "net.minescript_custom_javaclasses.Test"
 
