@@ -5,6 +5,8 @@ import java.util.Map;
 
 public interface InMemoryCompiler {
 
+    ClassLoader getClassLoader();
+
     Map<String, byte[]> compileClass(String className, String sourceCode);
 
     Map<String, byte[]> compileClasses(Map<String, String> classes);

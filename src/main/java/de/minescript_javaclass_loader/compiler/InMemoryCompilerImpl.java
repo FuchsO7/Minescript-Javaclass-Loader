@@ -57,6 +57,11 @@ public final class InMemoryCompilerImpl implements InMemoryCompiler {
     }
 
     @Override
+    public ClassLoader getClassLoader() {
+        return fileManager.getClassLoader(null);
+    }
+
+    @Override
     public Map<String, byte[]> compileClass(String className, String sourceCode) {
         compileToBytecodeFiles(List.of(new JavaSourceCodeFile(className, sourceCode)));
         return getBytecode();
