@@ -8,7 +8,6 @@ public class InMemoryClassLoader extends ClassLoader {
     public InMemoryClassLoader(ClassLoader parent, InMemoryFileManager fileManager) {
         super(parent);
         this.fileManager = fileManager;
-        Thread.currentThread().setContextClassLoader(this);
     }
 
     @Override
